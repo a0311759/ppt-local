@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation &amp; Shortcuts — PowerPoint Offline Studio</title>
+  <style>
+    :root {
+      --ppt-brand: #b7472a;
+      --ppt-brand-dark: #96361e;
+      --ppt-brand-light: #fdf3f0;
+      --bg-page: #f3f2f1;
+      --bg-card: #ffffff;
+      --bg-subtle: #faf9f8;
+      --border: #d2d0ce;
+      --border-subtle: #edebe9;
+      --text-main: #252423;
+      --text-muted: #605e5c;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    /* Top MS PowerPoint Header Bar */
+    .doc-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--ppt-brand);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .doc-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ppt-icon {
+      width: 28px;
+      height: 28px;
+      background: #ffffff;
+      color: var(--ppt-brand);
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .doc-brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .doc-brand-text span {
+      font-size: 11.5px;
+      opacity: 0.88;
+      display: block;
+    }
+
+    .back-btn {
+      background: #ffffff;
+      color: var(--ppt-brand);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .back-btn:hover {
+      background: #f3f2f1;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Quick Jump Navigation */
+    .toc-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .toc-link {
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .toc-link:hover {
+      border-color: var(--ppt-brand);
+      background: var(--ppt-brand-light);
+      color: var(--ppt-brand-dark);
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-header {
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ppt-brand);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--ppt-brand-light);
+      color: var(--ppt-brand-dark);
+      border: 1px solid rgba(183, 71, 42, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Shortcut Filter Input */
+    .shortcut-search {
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 12.5px;
+      width: 240px;
+      max-width: 100%;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .shortcut-search:focus {
+      outline: none;
+      border-color: var(--ppt-brand);
+      background: #ffffff;
+    }
+
+    /* Keycap Styling */
+    kbd {
+      display: inline-block;
+      background: #f3f2f1;
+      color: #252423;
+      border: 1px solid #c8c6c4;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .key-sep {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin: 0 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.group-banner td {
+      background: var(--ppt-brand-light);
+      color: var(--ppt-brand-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .feature-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feature-box p,
+    .feature-box li {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .feature-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Callout Banner */
+    .callout {
+      background: #fff8f6;
+      border: 1px solid rgba(183, 71, 42, 0.35);
+      border-left: 4px solid var(--ppt-brand);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .callout strong {
+      color: var(--ppt-brand-dark);
+    }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 14px;
+      }
+
+      td, th {
+        padding: 8px 9px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="doc-brand">
+      <div class="ppt-icon">P</div>
+      <div class="doc-brand-text">
+        <h1>PowerPoint Offline Studio — User Guide</h1>
+        <span>100% Offline • Pure Vanilla JS • No External Services</span>
+      </div>
+    </div>
+    <a href="index.html" class="back-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Back to Editor</span>
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- Quick Navigation -->
+    <nav class="toc-bar" aria-label="Documentation Sections">
+      <span class="toc-label">Jump To:</span>
+      <a href="#shortcuts" class="toc-link">All Shortcut Keys</a>
+      <a href="#editing" class="toc-link">Slides &amp; Inline Editing</a>
+      <a href="#images" class="toc-link">Image Position, Resize &amp; Memory Caps</a>
+      <a href="#slideshow" class="toc-link">Transitions &amp; Auto Slide Show</a>
+      <a href="#storage" class="toc-link">Session Storage &amp; .pptx Files</a>
+    </nav>
+
+    <!-- =======================================================================
+         SECTION 1: COMPLETE KEYBOARD & MOUSE SHORTCUTS REFERENCE
+    ======================================================================= -->
+    <section class="card" id="shortcuts">
+      <div class="card-header">
+        <h2>
+          <span>Keyboard &amp; Mouse Shortcuts</span>
+          <span class="badge">MS Office Standard</span>
+        </h2>
+        <input
+          type="search"
+          id="shortcutFilter"
+          class="shortcut-search"
+          placeholder="Filter shortcuts (e.g. F5, image, Ctrl+M)..."
+          aria-label="Filter shortcut keys"
+        />
+      </div>
+
+      <div class="table-wrap">
+        <table id="shortcutTable">
+          <thead>
+            <tr>
+              <th style="width: 34%;">Shortcut / Gesture</th>
+              <th style="width: 24%;">Context</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Group 1: General & File Management -->
+            <tr class="group-banner"><td colspan="3">General &amp; File Management</td></tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>M</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>M</kbd></td>
+              <td>Editor</td>
+              <td>Insert a new slide immediately after the current slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>D</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>D</kbd></td>
+              <td>Editor</td>
+              <td>Duplicate the current slide (shares image memory without extra RAM)</td>
+            </tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>S</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>S</kbd></td>
+              <td>Editor</td>
+              <td>Save and download the presentation as a standard <code>.pptx</code> file</td>
+            </tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>O</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>O</kbd></td>
+              <td>Editor</td>
+              <td>Open and import a local <code>.pptx</code> presentation file</td>
+            </tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>F1</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>F1</kbd></td>
+              <td>Editor</td>
+              <td>Collapse or expand the Ribbon toolbar to maximize slide workspace</td>
+            </tr>
+            <tr>
+              <td><kbd>Page Down</kbd> <span class="key-sep">or</span> <kbd>Alt</kbd> + <kbd>↓</kbd></td>
+              <td>Editor (outside text)</td>
+              <td>Switch to the next slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Page Up</kbd> <span class="key-sep">or</span> <kbd>Alt</kbd> + <kbd>↑</kbd></td>
+              <td>Editor (outside text)</td>
+              <td>Switch to the previous slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Delete</kbd></td>
+              <td>Editor (no selection)</td>
+              <td>Open the confirmation overlay to delete the current slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Enter</kbd> <span class="key-sep">/</span> <kbd>Esc</kbd></td>
+              <td>Confirmation Dialog</td>
+              <td><kbd>Enter</kbd> confirms slide deletion or deck reset; <kbd>Esc</kbd> cancels</td>
+            </tr>
+
+            <!-- Group 2: Inline Text & Filmstrip Editing -->
+            <tr class="group-banner"><td colspan="3">Inline Text Blocks &amp; Slide Filmstrip</td></tr>
+            <tr>
+              <td><kbd>Enter</kbd></td>
+              <td>Editing Heading / Paragraph</td>
+              <td>Split text at cursor and insert a new bullet paragraph below</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> + <kbd>Enter</kbd></td>
+              <td>Editing Heading / Paragraph</td>
+              <td>Insert a line break inside the current block without creating a new bullet</td>
+            </tr>
+            <tr>
+              <td><kbd>Backspace</kbd></td>
+              <td>Empty Text Block</td>
+              <td>Remove the empty block and move focus to the previous block</td>
+            </tr>
+            <tr>
+              <td><kbd>Ctrl</kbd> + <kbd>V</kbd> <span class="key-sep">/</span> <kbd>Cmd</kbd> + <kbd>V</kbd></td>
+              <td>Editing Text Block</td>
+              <td>Paste plain text; multi-line text automatically creates separate bullet paragraphs</td>
+            </tr>
+            <tr>
+              <td><kbd>Drag Thumbnail</kbd></td>
+              <td>Slide Filmstrip</td>
+              <td>Drag and drop slide thumbnails to reorder the presentation</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> + <kbd>Scroll</kbd> <span class="key-sep">or</span> <kbd>Alt</kbd> + <kbd>Scroll</kbd></td>
+              <td>Slide Filmstrip</td>
+              <td>Move the hovered slide up or down in the deck order</td>
+            </tr>
+            <tr>
+              <td><kbd>Mouse Wheel</kbd></td>
+              <td>Canvas Background</td>
+              <td>Scroll smoothly between previous and next slides</td>
+            </tr>
+
+            <!-- Group 3: Image Positioning & Resizing -->
+            <tr class="group-banner"><td colspan="3">Slide Image Positioning &amp; Resizing</td></tr>
+            <tr>
+              <td><kbd>Drag Image</kbd></td>
+              <td>Slide Image</td>
+              <td>Move the image freely anywhere on the 16:9 slide canvas</td>
+            </tr>
+            <tr>
+              <td><kbd>Drag Corner Handles</kbd></td>
+              <td>Selected / Hovered Image</td>
+              <td>Drag any of the 4 corner circles (NW, NE, SW, SE) to resize proportionally</td>
+            </tr>
+            <tr>
+              <td><kbd>Mouse Wheel</kbd></td>
+              <td>Over Slide Image</td>
+              <td>Zoom / scale image width up or down (<kbd>±3%</kbd> per step, center-anchored)</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> + <kbd>Mouse Wheel</kbd></td>
+              <td>Over Slide Image</td>
+              <td>Shift image horizontally (<kbd>X%</kbd>) across the slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Alt</kbd> + <kbd>Mouse Wheel</kbd></td>
+              <td>Over Slide Image</td>
+              <td>Shift image vertically (<kbd>Y%</kbd>) up or down the slide</td>
+            </tr>
+            <tr>
+              <td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td>
+              <td>Selected Image</td>
+              <td>Nudge image position by <kbd>1%</kbd> in any direction</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td>
+              <td>Selected Image</td>
+              <td>Fast-nudge image position by <kbd>4%</kbd> in any direction</td>
+            </tr>
+            <tr>
+              <td><kbd>+</kbd> <span class="key-sep">or</span> <kbd>=</kbd></td>
+              <td>Selected Image</td>
+              <td>Enlarge selected image width (<kbd>+3%</kbd>)</td>
+            </tr>
+            <tr>
+              <td><kbd>-</kbd> <span class="key-sep">or</span> <kbd>_</kbd></td>
+              <td>Selected Image</td>
+              <td>Shrink selected image width (<kbd>-3%</kbd>)</td>
+            </tr>
+            <tr>
+              <td><kbd>Delete</kbd> <span class="key-sep">or</span> <kbd>Backspace</kbd></td>
+              <td>Selected Image</td>
+              <td>Delete the selected image and immediately free its RAM usage</td>
+            </tr>
+            <tr>
+              <td><kbd>Esc</kbd></td>
+              <td>Selected Image</td>
+              <td>Deselect the active image</td>
+            </tr>
+
+            <!-- Group 4: Slide Show & Presenter Mode -->
+            <tr class="group-banner"><td colspan="3">Slide Show &amp; Presenter Mode</td></tr>
+            <tr>
+              <td><kbd>F5</kbd></td>
+              <td>Editor</td>
+              <td>Start fullscreen Slide Show from the beginning (Slide 1)</td>
+            </tr>
+            <tr>
+              <td><kbd>Shift</kbd> + <kbd>F5</kbd></td>
+              <td>Editor</td>
+              <td>Start fullscreen Slide Show from the currently selected slide</td>
+            </tr>
+            <tr>
+              <td><kbd>→</kbd> <span class="key-sep">/</span> <kbd>↓</kbd> <span class="key-sep">/</span> <kbd>Space</kbd> <span class="key-sep">/</span> <kbd>Enter</kbd> <span class="key-sep">/</span> <kbd>Page Down</kbd></td>
+              <td>Slide Show</td>
+              <td>Advance to the next slide (or resume if screen is blanked)</td>
+            </tr>
+            <tr>
+              <td><kbd>←</kbd> <span class="key-sep">/</span> <kbd>↑</kbd> <span class="key-sep">/</span> <kbd>Backspace</kbd> <span class="key-sep">/</span> <kbd>Page Up</kbd></td>
+              <td>Slide Show</td>
+              <td>Go back to the previous slide</td>
+            </tr>
+            <tr>
+              <td><kbd>Home</kbd> <span class="key-sep">/</span> <kbd>End</kbd></td>
+              <td>Slide Show</td>
+              <td><kbd>Home</kbd> jumps to Slide 1; <kbd>End</kbd> jumps to the final slide</td>
+            </tr>
+            <tr>
+              <td><kbd>A</kbd></td>
+              <td>Slide Show</td>
+              <td>Start or pause Auto-Play slideshow timer (<kbd>5s</kbd> to <kbd>4m 00s</kbd>)</td>
+            </tr>
+            <tr>
+              <td><kbd>B</kbd> <span class="key-sep">or</span> <kbd>.</kbd></td>
+              <td>Slide Show</td>
+              <td>Blank / unblank the screen to black for audience Q&amp;A</td>
+            </tr>
+            <tr>
+              <td><kbd>Esc</kbd></td>
+              <td>Slide Show</td>
+              <td>End Slide Show and return to the editor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-filter-msg" id="emptyFilterMsg">No shortcuts matched your search.</div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: HOW TO USE — SLIDES, LAYOUTS & INLINE EDITING
+    ======================================================================= -->
+    <section class="card" id="editing">
+      <div class="card-header">
+        <h2>How to Use: Slides, Layouts &amp; Text Blocks</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h3>1. Direct Inline Editing</h3>
+          <ul>
+            <li>Click any heading or paragraph directly on the slide to type.</li>
+            <li>Hover or focus any text block to reveal quick action buttons at its top-right corner: <strong>+H</strong> (insert heading below), <strong>+P</strong> (insert paragraph below), and <strong>×</strong> (remove block).</li>
+            <li>You can also insert blocks from <strong>Home</strong> or <strong>Insert</strong> in the Ribbon.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>2. 9 MS PowerPoint Layouts</h3>
+          <ul>
+            <li>Open <strong>Home &rarr; Layout ▾</strong> to switch between <em>Title Slide</em>, <em>Title and Content</em>, <em>Section Header</em>, <em>Two Content</em>, <em>Comparison</em>, <em>Title Only</em>, <em>Blank</em>, <em>Content with Caption</em>, and <em>Picture with Caption</em>.</li>
+            <li>Existing headings and paragraphs automatically adapt to the new layout zones.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>3. Mobile &amp; Landscape Workspace</h3>
+          <ul>
+            <li>Click <strong>Landscape</strong> in the top bar on a phone to rotate the studio into a wide landscape workspace.</li>
+            <li>Use the persistent Microsoft-style scrollbars (with arrow buttons and draggable thumbs) to navigate the Ribbon, Transitions gallery, Slide filmstrip, and Canvas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: IMAGES & MEMORY CAPS
+    ======================================================================= -->
+    <section class="card" id="images">
+      <div class="card-header">
+        <h2>
+          <span>Images, Compression &amp; Memory Caps</span>
+          <span class="badge">10 MB Image Cap • 1 MB Text Cap</span>
+        </h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h3>Slide Pictures &amp; Background Images</h3>
+          <ul>
+            <li><strong>Slide Picture:</strong> Inserts a free-floating picture you can drag, corner-resize, center, bring to front, or scale with the mouse wheel.</li>
+            <li><strong>Background Pic:</strong> Applies a full-bleed background photo with an automatic readability scrim.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Automatic Compression &amp; RAM Tracking</h3>
+          <ul>
+            <li>Every uploaded image is automatically resized (max 1200px) and JPEG-compressed in memory before insertion.</li>
+            <li>Total image memory is capped at <strong>10 MB</strong> in RAM and tracked live in the bottom status bar (<code>Img: X MB / 10MB</code>).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Important Storage Rule:</strong> Raw image binary data is held in runtime RAM variables and is <strong>not</strong> written into <code>sessionStorage</code> (which holds up to <strong>1 MB</strong> of text, layouts, and transitions). Always click <strong>Save .pptx</strong> before closing or refreshing the tab to permanently embed your compressed images inside the exported PowerPoint file.
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: TRANSITIONS & AUTO-PLAY SLIDESHOW
+    ======================================================================= -->
+    <section class="card" id="slideshow">
+      <div class="card-header">
+        <h2>Transitions &amp; Auto-Play Slide Show</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h3>Slide Transitions</h3>
+          <ul>
+            <li>All new slides start with <strong>None</strong> selected by default.</li>
+            <li>Open the <strong>Transitions</strong> tab to choose from subtle, directional, 3D, and grid effects (including <em>Fade</em>, <em>Push</em>, <em>Wipe</em>, <em>Split</em>, <em>Reveal</em>, <em>Cover</em>, <em>Pixelate</em>, <em>3D Flip</em>, <em>Page Turn</em>, <em>3D Cube</em>, <em>Blinds</em>, <em>Checkerboard</em>, <em>Doors</em>, and <em>Iris Circle</em>).</li>
+            <li>Click <strong>Preview</strong> to test on the active slide or <strong>Apply To All</strong> to apply across the entire deck.</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Auto-Play Timer (5s to 4m)</h3>
+          <ul>
+            <li>Launch Slide Show via <strong>Slide Show</strong> in the top bar (<kbd>F5</kbd>) or <strong>Slide Show &rarr; Auto Show</strong>.</li>
+            <li>In the bottom presenter dock, click <strong>Auto Play</strong> (or press <kbd>A</kbd>) and adjust the interval slider or <kbd>−5s</kbd> / <kbd>+5s</kbd> buttons anywhere between <strong>5 seconds</strong> and <strong>4 minutes (4m 00s)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: SESSION STORAGE & .PPTX COMPATIBILITY
+    ======================================================================= -->
+    <section class="card" id="storage">
+      <div class="card-header">
+        <h2>Session Storage &amp; Offline .pptx Architecture</h2>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        This utility runs completely offline using built-in browser APIs (<code>DOMParser</code>, <code>Canvas</code>, <code>TextEncoder</code>, <code>DecompressionStream</code>, and <code>Blob</code>) with zero external libraries or WebAssembly. When you click <strong>Save .pptx</strong>, it generates ECMA-376 Office Open XML files and packages them with embedded media into a valid <code>.pptx</code> ZIP container compatible with Microsoft PowerPoint, LibreOffice Impress, Apple Keynote, and Google Slides.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const searchInput = document.getElementById("shortcutFilter");
+      const table = document.getElementById("shortcutTable");
+      const emptyMsg = document.getElementById("emptyFilterMsg");
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const rows = Array.from(table.querySelectorAll("tbody tr"));
+        let visibleDataRows = 0;
+
+        rows.forEach((row) => {
+          if (row.classList.contains("group-banner")) {
+            row.style.display = q ? "none" : "";
+            return;
+          }
+          const match = !q || row.textContent.toLowerCase().includes(q);
+          row.style.display = match ? "" : "none";
+          if (match) visibleDataRows++;
+        });
+
+        emptyMsg.style.display = visibleDataRows === 0 ? "block" : "none";
+      });
+    })();
+  </script>
+</body>
+</html>
